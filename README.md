@@ -5,16 +5,14 @@
 https://www.kaggle.com/c/hpa-single-cell-image-classification
 
 ## Why is This Challenge Hard?
-* My first image processing challenge.
-* Rules specific to this challenge.
+* Dedicated scoring rules specific to this challenge.
 * Scoring metric is hard to develop.
-* Submission file format.
-* Notebook only challenge (all libraries have to uploaded. No internet access.)
-* No logs.
-* Public and private leaderboards. Not sure about the test set coverage.
+* Complext submission file format.
+* Notebook only challenge (all libraries have to uploaded. No internet access. No logs.)
+* Test set coverage kept secret.
 * No available baseline.
-* Large effort by Kaggle ‘grand masters’. “Is this only me, or does the ratio of grandmasters on the leaderboard to total number of teams seem extraordinary high in this competition?” (Darek K. 6’th place).
-* Based on previous single cell classification challenge. https://www.kaggle.com/c/human-protein-atlas-image-classification.
+* Large participant of Kaggle ‘grand masters’.
+* Prerequisites: based on previous single cell classification challenge. https://www.kaggle.com/c/human-protein-atlas-image-classification.
 
 ## Challenge Overview
 * Data: High resolution microscopy images of cells.
@@ -23,7 +21,7 @@ https://www.kaggle.com/c/hpa-single-cell-image-classification
 * Rational: Current machine learning models for give a summary of the entire population of cells only.
 * Train: 87000 files of four channel images (150 GB).
 * Test: 2236 files of four channel images.
-* Labels: 
+* Example labels: 
    + Image ID: 5c27f04c-bb99-11e8-b2b9-ac1f6b6435d0, labels: 8|5|0
    + Iamge ID: 5fb643ee-bb99-11e8-b2b9-ac1f6b6435d0, labels: 14|0
 
@@ -37,10 +35,9 @@ https://www.kaggle.com/c/hpa-single-cell-image-classification
 
 ## First Attempt
 * Use Mmdetection framework
-* Very large model zoo
-* Fifth place solution
-* Black box approach using pipelines
-* MaskRCNN
+* Provides a large model zoo
+* Black box approach
+* Use MaskRCNN to generates a pixel-level outline (segmentation mask)
 
 ![HPA4](data/HPA4.jpg)
 
@@ -66,7 +63,7 @@ https://www.kaggle.com/c/hpa-single-cell-image-classification
 * Data augmentation
 * github.com/albumentations-team
 * Class weight
-* Focal Loss
+* Focal Loss: a modified cross-entropy loss function in machine learning that reduces the impact of easy-to-classify examples so a model focuses on hard or misclassified cases.
   + https://arxiv.org/abs/1708.02002
 * Multi label stratified K-fold
   + https://github.com/trent-b/iterative-stratification
@@ -75,5 +72,7 @@ https://www.kaggle.com/c/hpa-single-cell-image-classification
 
 ## More Optimizations
 * Class activation maps for confidence.
-* GRAD-CAM
-* Puzzle-CAM, https://arxiv.org/abs/2101.11253.
+* GRAD-CAM: a deep learning explainability technique that creates a visual heatmap (improves the first class activation map).
+* Puzzle-CAM, weakly-supervised semantic segmentation (WSSS) that improves object localization by matching features from separate image patches with those of the full image. Introduced in 2021 by Sanghyun Jo and In-Jae Yu (published at ICIP 2021), it helps models highlight an entire object rather than just its most obvious, discriminative part.
+
+https://arxiv.org/abs/2101.11253.
